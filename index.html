@@ -21,17 +21,22 @@
                         mono: ['"IBM Plex Mono"', 'monospace'],
                     },
                     colors: {
-                        obsidian: '#08080a',
-                        carbon: '#111114',
-                        graphite: '#19191e',
+                        obsidian: '#050a14',
+                        carbon: '#0a1222',
+                        graphite: '#111d35',
                         silver: {
-                            100: '#f4f4f6',
-                            200: '#e2e2e7',
-                            300: '#c5c5ce',
-                            400: '#9898a6',
-                            500: '#6e6e7a',
-                            600: '#46464f',
-                            700: '#27272d',
+                            100: '#f0f5ff',
+                            200: '#dbe6f8',
+                            300: '#b3c6e6',
+                            400: '#829bc4',
+                            500: '#5a739c',
+                            600: '#354b70',
+                            700: '#1c2b47',
+                        },
+                        azure: {
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb'
                         }
                     }
                 }
@@ -39,36 +44,39 @@
         };
     </script>
     <style>
-        /* Obsidian & Brushed Silver Gallery Styling */
+        /* Deep Midnight Blue & Ice-Platinum Gallery Styling */
         body {
-            background-color: #08080a;
-            color: #e2e2e7;
+            background-color: #050a14;
+            color: #dbe6f8;
             overflow-x: hidden;
         }
         .silver-border {
-            border-color: rgba(197, 197, 206, 0.22);
+            border-color: rgba(130, 155, 196, 0.24);
         }
         .silver-sheen {
-            background: linear-gradient(135deg, #ffffff 0%, #c5c5ce 52%, #8e8e9a 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #c8dcff 50%, #7ea6e8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+        .midnight-glow {
+            background: radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.16) 0%, rgba(10, 18, 34, 0.9) 55%, #050a14 100%);
         }
         /* Subtle Custom Horizontal Scrollbar */
         .horizontal-strip::-webkit-scrollbar {
             height: 4px;
         }
         .horizontal-strip::-webkit-scrollbar-track {
-            background: #111114;
+            background: #0a1222;
         }
         .horizontal-strip::-webkit-scrollbar-thumb {
-            background: #46464f;
+            background: #354b70;
         }
         .horizontal-strip::-webkit-scrollbar-thumb:hover {
-            background: #c5c5ce;
+            background: #93c5fd;
         }
     </style>
 </head>
-<body class="bg-obsidian text-silver-200 font-sans antialiased selection:bg-silver-200 selection:text-obsidian pb-16 sm:pb-0">
+<body class="bg-obsidian text-silver-200 font-sans antialiased selection:bg-azure-500 selection:text-white pb-16 sm:pb-0">
 
     <!-- Top Archival Navigation Bar -->
     <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b silver-border">
@@ -80,24 +88,24 @@
 
             <!-- Desktop Section Index Links -->
             <nav class="hidden lg:flex items-center gap-6 font-mono text-[11px] uppercase tracking-widest text-silver-400">
-                <a href="#sec-photography" class="hover:text-white transition-colors">01 Photography</a>
-                <a href="#sec-videography" class="hover:text-white transition-colors">02 Videography</a>
-                <a href="#sec-edits" class="hover:text-white transition-colors">03 Edits</a>
-                <a href="#sec-writings" class="hover:text-white transition-colors">04 Writings</a>
-                <a href="#sec-channels" class="hover:text-white transition-colors">05 YT &amp; IG</a>
-                <a href="#sec-links" class="hover:text-white transition-colors">06 Links</a>
+                <a href="#sec-photography" class="hover:text-azure-400 transition-colors">01 Photography</a>
+                <a href="#sec-videography" class="hover:text-azure-400 transition-colors">02 Videography</a>
+                <a href="#sec-edits" class="hover:text-azure-400 transition-colors">03 Edits</a>
+                <a href="#sec-writings" class="hover:text-azure-400 transition-colors">04 Writings</a>
+                <a href="#sec-channels" class="hover:text-azure-400 transition-colors">05 YT &amp; IG</a>
+                <a href="#sec-links" class="hover:text-azure-400 transition-colors">06 Links</a>
             </nav>
 
             <!-- Curator Lock & Studio Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 <button id="curator-lock-btn" onclick="toggleCuratorAuth()" title="Unlock or Lock Curator Controls"
-                        class="font-mono text-[11px] uppercase tracking-wider px-2.5 sm:px-3.5 py-2 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian text-silver-200 transition-colors flex items-center gap-1.5 rounded-none">
+                        class="font-mono text-[11px] uppercase tracking-wider px-2.5 sm:px-3.5 py-2 border silver-border bg-carbon hover:bg-azure-500 hover:border-azure-400 hover:text-white text-silver-200 transition-colors flex items-center gap-1.5 rounded-none">
                     <span id="curator-lock-icon">🔒</span>
                     <span id="curator-lock-text">Curator</span>
                 </button>
 
                 <button onclick="openProfileModal()" title="Edit Your Name & Channel Links"
-                        class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-2.5 sm:px-3.5 py-2 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian text-silver-200 transition-colors rounded-none">
+                        class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-2.5 sm:px-3.5 py-2 border silver-border bg-carbon hover:bg-azure-500 hover:text-white text-silver-200 transition-colors rounded-none">
                     <span class="hidden sm:inline">Channels &amp; Name</span>
                     <span class="sm:hidden">Name</span>
                 </button>
@@ -109,7 +117,7 @@
                 </button>
 
                 <button onclick="openEditorModal()" 
-                        class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 sm:px-4 py-2 bg-silver-200 hover:bg-white text-obsidian font-medium transition-colors rounded-none">
+                        class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 sm:px-4 py-2 bg-azure-500 hover:bg-azure-400 text-white font-medium transition-colors rounded-none">
                     + Upload
                 </button>
             </div>
@@ -117,25 +125,25 @@
     </header>
 
     <!-- Exhibition Hero Banner -->
-    <section class="border-b silver-border bg-gradient-to-b from-carbon to-obsidian">
+    <section class="border-b silver-border midnight-glow">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 sm:py-20">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 <div class="max-w-3xl">
-                    <p class="font-mono text-[11px] uppercase tracking-[0.28em] text-silver-400 mb-3">
+                    <p class="font-mono text-[11px] uppercase tracking-[0.28em] text-azure-400 mb-3">
                         CURATED VISUAL &amp; WRITTEN EXHIBITION // EDITION 2025
                     </p>
                     <h1 id="hero-headline" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] silver-sheen">
                         Frames, Motion &amp; Unfiltered Essays.
                     </h1>
-                    <p id="hero-subtext" class="mt-4 sm:mt-5 text-silver-400 text-sm sm:text-base font-normal leading-relaxed max-w-2xl">
-                        Explore horizontal reels of monochrome photography, motion cinema, color-graded edits, writings, and live YouTube &amp; Instagram showcases.
+                    <p id="hero-subtext" class="mt-4 sm:mt-5 text-silver-300 text-sm sm:text-base font-normal leading-relaxed max-w-2xl">
+                        Curated visual &amp; written exhibition by Preet — photography, motion cinema, color-graded edits, writings, and live YouTube &amp; Instagram showcases.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button onclick="openProfileModal()" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-4 py-3 border silver-border bg-obsidian text-silver-200 hover:bg-silver-200 hover:text-obsidian transition-colors">
+                    <button onclick="openProfileModal()" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-4 py-3 border silver-border bg-obsidian text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
                         Sync YT / IG &amp; Bio
                     </button>
-                    <a href="#sec-channels" class="font-mono text-[11px] uppercase tracking-wider px-4 py-3 border silver-border bg-carbon text-silver-200 hover:border-silver-200 transition-colors">
+                    <a href="#sec-channels" class="font-mono text-[11px] uppercase tracking-wider px-4 py-3 border border-azure-400/40 bg-graphite/80 text-silver-100 hover:bg-azure-500 hover:text-white transition-colors">
                         YT &amp; IG Feeds ↓
                     </a>
                 </div>
@@ -144,22 +152,22 @@
     </section>
 
     <!-- Main Exhibition Sections -->
-    <main class="divide-y divide-[rgba(197,197,206,0.22)]">
+    <main class="divide-y divide-[rgba(130,155,196,0.24)]">
 
         <!-- 01. PHOTOGRAPHY -->
         <section id="sec-photography" class="py-12 sm:py-16">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
                 <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
                     <div>
-                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-silver-500">INDEX 01 // STILLS &amp; ANALOG</span>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-azure-400">INDEX 01 // STILLS &amp; ANALOG</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-silver-100 mt-1">Photography</h2>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="openEditorModal(null, 'photography')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-300 hover:bg-silver-200 hover:text-obsidian transition-colors">
+                        <button onclick="openEditorModal(null, 'photography')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
                             + Add Photo
                         </button>
-                        <button onclick="scrollStrip('strip-photography', -1)" aria-label="Scroll Left" class="w-9 h-9 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center transition-colors">←</button>
-                        <button onclick="scrollStrip('strip-photography', 1)" aria-label="Scroll Right" class="w-9 h-9 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center transition-colors">→</button>
+                        <button onclick="scrollStrip('strip-photography', -1)" aria-label="Scroll Left" class="w-9 h-9 border silver-border bg-carbon hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center transition-colors">←</button>
+                        <button onclick="scrollStrip('strip-photography', 1)" aria-label="Scroll Right" class="w-9 h-9 border silver-border bg-carbon hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center transition-colors">→</button>
                     </div>
                 </div>
                 <div id="strip-photography" class="horizontal-strip flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory"></div>
@@ -171,15 +179,15 @@
             <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
                 <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
                     <div>
-                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-silver-500">INDEX 02 // MOTION &amp; CINEMA</span>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-azure-400">INDEX 02 // MOTION &amp; CINEMA</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-silver-100 mt-1">Videography</h2>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="openEditorModal(null, 'videography')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-300 hover:bg-silver-200 hover:text-obsidian transition-colors">
+                        <button onclick="openEditorModal(null, 'videography')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
                             + Add Video
                         </button>
-                        <button onclick="scrollStrip('strip-videography', -1)" aria-label="Scroll Left" class="w-9 h-9 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center transition-colors">←</button>
-                        <button onclick="scrollStrip('strip-videography', 1)" aria-label="Scroll Right" class="w-9 h-9 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center transition-colors">→</button>
+                        <button onclick="scrollStrip('strip-videography', -1)" aria-label="Scroll Left" class="w-9 h-9 border silver-border bg-carbon hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center transition-colors">←</button>
+                        <button onclick="scrollStrip('strip-videography', 1)" aria-label="Scroll Right" class="w-9 h-9 border silver-border bg-carbon hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center transition-colors">→</button>
                     </div>
                 </div>
                 <div id="strip-videography" class="horizontal-strip flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory"></div>
@@ -191,15 +199,15 @@
             <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
                 <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
                     <div>
-                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-silver-500">INDEX 03 // POST-PRODUCTION &amp; COLOR</span>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-azure-400">INDEX 03 // POST-PRODUCTION &amp; COLOR</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-silver-100 mt-1">Edits &amp; Color Grades</h2>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="openEditorModal(null, 'edits')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-300 hover:bg-silver-200 hover:text-obsidian transition-colors">
+                        <button onclick="openEditorModal(null, 'edits')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
                             + Add Edit
                         </button>
-                        <button onclick="scrollStrip('strip-edits', -1)" aria-label="Scroll Left" class="w-9 h-9 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center transition-colors">←</button>
-                        <button onclick="scrollStrip('strip-edits', 1)" aria-label="Scroll Right" class="w-9 h-9 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center transition-colors">→</button>
+                        <button onclick="scrollStrip('strip-edits', -1)" aria-label="Scroll Left" class="w-9 h-9 border silver-border bg-carbon hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center transition-colors">←</button>
+                        <button onclick="scrollStrip('strip-edits', 1)" aria-label="Scroll Right" class="w-9 h-9 border silver-border bg-carbon hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center transition-colors">→</button>
                     </div>
                 </div>
                 <div id="strip-edits" class="horizontal-strip flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory"></div>
@@ -211,15 +219,15 @@
             <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
                 <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
                     <div>
-                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-silver-500">INDEX 04 // ESSAYS, NOTES &amp; SCRIPTS</span>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-azure-400">INDEX 04 // ESSAYS, NOTES &amp; SCRIPTS</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-silver-100 mt-1">Writings</h2>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="openEditorModal(null, 'writings')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-300 hover:bg-silver-200 hover:text-obsidian transition-colors">
+                        <button onclick="openEditorModal(null, 'writings')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
                             + Write Piece
                         </button>
-                        <button onclick="scrollStrip('strip-writings', -1)" aria-label="Scroll Left" class="w-9 h-9 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center transition-colors">←</button>
-                        <button onclick="scrollStrip('strip-writings', 1)" aria-label="Scroll Right" class="w-9 h-9 border silver-border bg-carbon hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center transition-colors">→</button>
+                        <button onclick="scrollStrip('strip-writings', -1)" aria-label="Scroll Left" class="w-9 h-9 border silver-border bg-carbon hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center transition-colors">←</button>
+                        <button onclick="scrollStrip('strip-writings', 1)" aria-label="Scroll Right" class="w-9 h-9 border silver-border bg-carbon hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center transition-colors">→</button>
                     </div>
                 </div>
                 <div id="strip-writings" class="horizontal-strip flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory"></div>
@@ -227,32 +235,37 @@
         </section>
 
         <!-- 05. LIVE YOUTUBE & INSTAGRAM CHANNELS -->
-        <section id="sec-channels" class="py-14 sm:py-20 bg-carbon/40">
+        <section id="sec-channels" class="py-14 sm:py-20 bg-carbon/60">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-14">
 
                 <!-- Embedded YouTube Channel Showcase -->
-                <div class="border silver-border bg-carbon p-6 sm:p-8">
+                <div class="border silver-border bg-carbon p-6 sm:p-8 shadow-xl shadow-black/30">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b silver-border">
-                        <div>
-                            <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-silver-400">INDEX 05A // YOUTUBE BROADCAST</span>
-                            <div class="flex flex-wrap items-baseline gap-3 mt-1.5">
-                                <h3 id="yt-channel-name" class="font-serif text-3xl font-semibold text-silver-100">Preet Saw</h3>
-                                <span id="yt-channel-handle" class="font-mono text-xs text-silver-400">@preetsaw07</span>
-                                <span id="yt-channel-subs" class="font-mono text-xs px-2 py-0.5 border silver-border text-silver-200">Creator Channel</span>
+                        <div class="flex items-start sm:items-center gap-4">
+                            <img id="yt-profile-avatar" src="https://placehold.co/160x160/111d35/93c5fd?text=PS" alt="Preet Saw YouTube Avatar"
+                                 onerror="this.src='https://placehold.co/160x160/111d35/93c5fd?text=PS'"
+                                 class="w-16 h-16 sm:w-20 sm:h-20 object-cover border border-azure-400/50 bg-obsidian shrink-0">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-azure-400">INDEX 05A // YOUTUBE BROADCAST</span>
+                                <div class="flex flex-wrap items-baseline gap-3 mt-1">
+                                    <h3 id="yt-channel-name" class="font-serif text-3xl font-semibold text-silver-100">Preet Saw</h3>
+                                    <span id="yt-channel-handle" class="font-mono text-xs text-silver-400">@preetsaw07</span>
+                                    <span id="yt-channel-subs" class="font-mono text-xs px-2 py-0.5 border border-azure-400/40 bg-graphite text-silver-200">Creator Channel</span>
+                                </div>
+                                <p id="yt-channel-bio" class="text-silver-300 text-sm mt-2 max-w-2xl">Short films, visual essays, color grading breakdowns, and 35mm street documentaries.</p>
                             </div>
-                            <p id="yt-channel-bio" class="text-silver-400 text-sm mt-2 max-w-2xl">Short films, visual essays, color grading breakdowns, and 35mm street documentaries.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
-                            <button onclick="syncYouTubeFeed(true)" class="curator-only hidden font-mono text-xs uppercase tracking-wider px-4 py-2.5 border silver-border bg-obsidian text-silver-200 hover:bg-silver-200 hover:text-obsidian transition-colors">
+                            <button onclick="syncYouTubeFeed(true)" class="curator-only hidden font-mono text-xs uppercase tracking-wider px-4 py-2.5 border silver-border bg-obsidian text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
                                 ↻ Auto-Sync YT
                             </button>
-                            <button onclick="openYoutubeModal()" class="curator-only hidden font-mono text-xs uppercase tracking-wider px-4 py-2.5 border silver-border bg-obsidian text-silver-200 hover:bg-silver-200 hover:text-obsidian transition-colors">
+                            <button onclick="openYoutubeModal()" class="curator-only hidden font-mono text-xs uppercase tracking-wider px-4 py-2.5 border silver-border bg-obsidian text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
                                 + Add YT Video
                             </button>
                             <button onclick="openProfileModal()" class="curator-only hidden font-mono text-xs uppercase tracking-wider px-3.5 py-2.5 border silver-border text-silver-300 hover:text-white">
                                 Link Channel ID
                             </button>
-                            <a id="yt-visit-btn" href="https://www.youtube.com/@preetsaw07" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider px-5 py-2.5 bg-silver-200 hover:bg-white text-obsidian font-semibold transition-colors">
+                            <a id="yt-visit-btn" href="https://www.youtube.com/@preetsaw07" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider px-5 py-2.5 bg-azure-500 hover:bg-azure-400 text-white font-semibold transition-colors">
                                 Subscribe on YouTube ↗
                             </a>
                         </div>
@@ -263,37 +276,48 @@
                         <div class="flex items-center justify-between mb-4">
                             <span class="font-mono text-[11px] uppercase tracking-widest text-silver-400">Latest Uploads</span>
                             <div class="flex gap-2">
-                                <button onclick="scrollStrip('strip-youtube', -1)" class="w-8 h-8 border silver-border bg-obsidian hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center">←</button>
-                                <button onclick="scrollStrip('strip-youtube', 1)" class="w-8 h-8 border silver-border bg-obsidian hover:bg-silver-200 hover:text-obsidian font-mono text-xs flex items-center justify-center">→</button>
+                                <button onclick="scrollStrip('strip-youtube', -1)" class="w-8 h-8 border silver-border bg-obsidian hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center">←</button>
+                                <button onclick="scrollStrip('strip-youtube', 1)" class="w-8 h-8 border silver-border bg-obsidian hover:bg-azure-500 hover:text-white font-mono text-xs flex items-center justify-center">→</button>
                             </div>
                         </div>
                         <div id="strip-youtube" class="horizontal-strip flex gap-5 overflow-x-auto pb-3 snap-x snap-mandatory"></div>
                     </div>
                 </div>
 
-                <!-- Embedded Instagram Page Showcase -->
-                <div class="border silver-border bg-carbon p-6 sm:p-8">
+                <!-- Embedded Instagram Page Showcase (Live Behold Feed Connected) -->
+                <div class="border silver-border bg-carbon p-6 sm:p-8 shadow-xl shadow-black/30">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b silver-border">
-                        <div>
-                            <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-silver-400">INDEX 05B // INSTAGRAM FEED, REELS &amp; HIGHLIGHTS</span>
-                            <div class="flex flex-wrap items-center gap-4 mt-1.5">
-                                <h3 id="ig-profile-handle" class="font-serif text-3xl font-semibold text-silver-100">Preet Saw <span class="font-mono text-sm font-normal text-silver-400">(@preetsaw_07)</span></h3>
-                                <div class="flex items-center gap-4 font-mono text-xs text-silver-300">
-                                    <span><strong id="ig-posts-count" class="text-white">3</strong> Posts</span>
-                                    <span><strong id="ig-followers-count" class="text-white">19.4K</strong> Followers</span>
-                                    <span><strong id="ig-following-count" class="text-white">312</strong> Following</span>
+                        <div class="flex items-start sm:items-center gap-4">
+                            <img id="ig-profile-avatar" src="https://placehold.co/160x160/111d35/93c5fd?text=IG" alt="Preet Saw Instagram Avatar"
+                                 onerror="this.src='https://placehold.co/160x160/111d35/93c5fd?text=IG'"
+                                 class="w-16 h-16 sm:w-20 sm:h-20 object-cover border border-azure-400/50 bg-obsidian shrink-0">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-azure-400">INDEX 05B // INSTAGRAM LIVE FEED</span>
+                                    <span id="ig-live-badge" class="font-mono text-[9px] uppercase px-1.5 py-0.5 border border-azure-400/40 bg-graphite text-azure-400">LIVE SYNC</span>
                                 </div>
+                                <div class="flex flex-wrap items-center gap-4 mt-1">
+                                    <h3 id="ig-profile-handle" class="font-serif text-3xl font-semibold text-silver-100">Preet Saw <span class="font-mono text-sm font-normal text-silver-400">(@preetsaw_07)</span></h3>
+                                    <div class="flex items-center gap-4 font-mono text-xs text-silver-300">
+                                        <span><strong id="ig-posts-count" class="text-white">—</strong> Posts</span>
+                                        <span id="ig-followers-wrap"><strong id="ig-followers-count" class="text-white">19.4K</strong> Followers</span>
+                                        <span id="ig-following-wrap"><strong id="ig-following-count" class="text-white">312</strong> Following</span>
+                                    </div>
+                                </div>
+                                <p id="ig-profile-bio" class="text-silver-300 text-sm mt-2 max-w-2xl">Visual journals, 9:16 motion reels, and behind-the-scenes frames.</p>
                             </div>
-                            <p id="ig-profile-bio" class="text-silver-400 text-sm mt-2 max-w-2xl">Monochrome journals, 9:16 visual reels, and behind-the-scenes contact sheets.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
-                            <button onclick="openInstaModal()" class="curator-only hidden font-mono text-xs uppercase tracking-wider px-4 py-2.5 border silver-border bg-obsidian text-silver-200 hover:bg-silver-200 hover:text-obsidian transition-colors">
-                                + Add Post / Reel / Highlight
+                            <button onclick="syncBeholdInstagram(true)" class="font-mono text-xs uppercase tracking-wider px-4 py-2.5 border silver-border bg-obsidian text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
+                                ↻ Sync IG
+                            </button>
+                            <button onclick="openInstaModal()" class="curator-only hidden font-mono text-xs uppercase tracking-wider px-4 py-2.5 border silver-border bg-obsidian text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
+                                + Add Highlight / Post
                             </button>
                             <button onclick="openProfileModal()" class="curator-only hidden font-mono text-xs uppercase tracking-wider px-3.5 py-2.5 border silver-border text-silver-300 hover:text-white">
-                                Edit IG Profile
+                                Edit IG Settings
                             </button>
-                            <a id="ig-visit-btn" href="https://www.instagram.com/preetsaw_07/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider px-5 py-2.5 bg-silver-200 hover:bg-white text-obsidian font-semibold transition-colors">
+                            <a id="ig-visit-btn" href="https://www.instagram.com/preetsaw_07/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider px-5 py-2.5 bg-azure-500 hover:bg-azure-400 text-white font-semibold transition-colors">
                                 Follow on Instagram ↗
                             </a>
                         </div>
@@ -301,14 +325,14 @@
 
                     <!-- Instagram Story Highlights -->
                     <div class="py-5 border-b silver-border">
-                        <span class="block font-mono text-[10px] uppercase tracking-widest text-silver-500 mb-3">Story Highlights</span>
+                        <span class="block font-mono text-[10px] uppercase tracking-widest text-silver-400 mb-3">Story Highlights</span>
                         <div id="ig-highlights-strip" class="horizontal-strip flex gap-5 overflow-x-auto pb-2"></div>
                     </div>
 
                     <!-- Instagram Posts & Reels Tabs -->
                     <div class="pt-5">
                         <div class="flex items-center gap-2 mb-5">
-                            <button id="ig-tab-all" onclick="setIgTab('all')" class="font-mono text-xs uppercase tracking-wider px-4 py-2 bg-silver-200 text-obsidian font-semibold">All Posts &amp; Reels</button>
+                            <button id="ig-tab-all" onclick="setIgTab('all')" class="font-mono text-xs uppercase tracking-wider px-4 py-2 bg-azure-500 text-white font-semibold">All Posts &amp; Reels</button>
                             <button id="ig-tab-reels" onclick="setIgTab('reels')" class="font-mono text-xs uppercase tracking-wider px-4 py-2 border silver-border text-silver-300 hover:text-white">9:16 Reels Only</button>
                         </div>
                         <div id="ig-media-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
@@ -323,10 +347,10 @@
             <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
                 <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
                     <div>
-                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-silver-500">INDEX 06 // EXTERNAL FEATURES &amp; PRESETS</span>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-azure-400">INDEX 06 // EXTERNAL FEATURES &amp; PRESETS</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-silver-100 mt-1">Links &amp; Releases</h2>
                     </div>
-                    <button onclick="openEditorModal(null, 'links')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-300 hover:bg-silver-200 hover:text-obsidian transition-colors">
+                    <button onclick="openEditorModal(null, 'links')" class="curator-only hidden font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border silver-border text-silver-200 hover:bg-azure-500 hover:text-white transition-colors">
                         + Add Link
                     </button>
                 </div>
@@ -338,8 +362,8 @@
 
     <!-- Footer -->
     <footer class="border-t silver-border bg-carbon py-8">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-silver-500">
-            <span>ALL RIGHTS RESERVED // ARCHIVAL EDITION</span>
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-silver-400">
+            <span>PREET // ARCHIVE — ALL RIGHTS RESERVED</span>
             <span>CURATOR ACCESS PROTECTED BY PIN</span>
         </div>
     </footer>
@@ -350,11 +374,11 @@
         <a href="#sec-videography" class="py-3 text-silver-300 hover:text-white border-r silver-border">Videos</a>
         <a href="#sec-writings" class="py-3 text-silver-300 hover:text-white border-r silver-border">Writings</a>
         <a href="#sec-channels" class="py-3 text-silver-300 hover:text-white border-r silver-border">YT &amp; IG</a>
-        <button onclick="handleMobileActionBtn()" id="mobile-curator-action" class="py-3 bg-carbon text-silver-200 font-semibold">🔒 Unlock</button>
+        <button onclick="handleMobileActionBtn()" id="mobile-curator-action" class="py-3 bg-graphite text-silver-100 font-semibold">🔒 Unlock</button>
     </nav>
 
     <!-- Toast Notification Banner -->
-    <div id="toast-box" class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-50 hidden bg-carbon border silver-border px-4 py-3 shadow-2xl">
+    <div id="toast-box" class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-50 hidden bg-graphite border border-azure-400/50 px-4 py-3 shadow-2xl">
         <p id="toast-message" class="font-mono text-xs uppercase tracking-wider text-silver-100"></p>
     </div>
 
@@ -362,9 +386,9 @@
     <div id="viewer-modal" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
         <div class="w-full max-w-3xl bg-carbon border silver-border p-6 sm:p-8 my-auto">
             <div class="flex items-center justify-between pb-4 mb-5 border-b silver-border">
-                <span class="font-mono text-[11px] uppercase tracking-widest text-silver-400">ARCHIVE RECORD</span>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-azure-400">ARCHIVE RECORD</span>
                 <div class="flex items-center gap-2">
-                    <button id="viewer-edit-btn" class="hidden font-mono text-xs uppercase px-3 py-1.5 border silver-border text-silver-200 hover:bg-silver-200 hover:text-obsidian">Edit Entry</button>
+                    <button id="viewer-edit-btn" class="hidden font-mono text-xs uppercase px-3 py-1.5 border silver-border text-silver-200 hover:bg-azure-500 hover:text-white">Edit Entry</button>
                     <button onclick="closeViewerModal()" class="font-mono text-xs uppercase px-3 py-1.5 border silver-border text-silver-300 hover:text-white">Close ✕</button>
                 </div>
             </div>
@@ -416,7 +440,7 @@
                 </div>
                 <div class="flex justify-end gap-3 pt-3 border-t silver-border">
                     <button type="button" onclick="closeEditorModal()" class="font-mono text-xs uppercase px-4 py-2 border silver-border text-silver-300">Cancel</button>
-                    <button type="submit" class="font-mono text-xs uppercase px-5 py-2 bg-silver-200 text-obsidian font-semibold hover:bg-white">Save Entry</button>
+                    <button type="submit" class="font-mono text-xs uppercase px-5 py-2 bg-azure-500 text-white font-semibold hover:bg-azure-400">Save Entry</button>
                 </div>
             </form>
         </div>
@@ -438,7 +462,7 @@
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t silver-border">
                     <button type="button" onclick="closeYoutubeModal()" class="font-mono text-xs uppercase px-4 py-2 border silver-border text-silver-300">Cancel</button>
-                    <button type="submit" class="font-mono text-xs uppercase px-4 py-2 bg-silver-200 text-obsidian font-semibold">Add Video</button>
+                    <button type="submit" class="font-mono text-xs uppercase px-4 py-2 bg-azure-500 text-white font-semibold">Add Video</button>
                 </div>
             </form>
         </div>
@@ -453,16 +477,16 @@
             </div>
             <form id="ig-form" class="space-y-3">
                 <select id="ig-item-kind" class="w-full bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
+                    <option value="highlight">Story Highlight Circle</option>
                     <option value="post">Square Feed Post</option>
                     <option value="reel">9:16 Vertical Reel</option>
-                    <option value="highlight">Story Highlight Circle</option>
                 </select>
                 <input type="text" id="ig-item-url" required placeholder="Image / Cover URL (or pick file below)" class="w-full bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                 <input type="file" id="ig-file-picker" accept="image/*" class="block w-full text-xs text-silver-400 font-mono file:mr-3 file:py-1 file:px-2.5 file:border file:border-silver-500 file:bg-obsidian file:text-silver-200">
                 <input type="text" id="ig-item-caption" required placeholder="Caption or Highlight Label (e.g. 35MM)" class="w-full bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                 <div class="flex justify-end gap-2 pt-3 border-t silver-border">
                     <button type="button" onclick="closeInstaModal()" class="font-mono text-xs uppercase px-4 py-2 border silver-border text-silver-300">Cancel</button>
-                    <button type="submit" class="font-mono text-xs uppercase px-4 py-2 bg-silver-200 text-obsidian font-semibold">Add to IG</button>
+                    <button type="submit" class="font-mono text-xs uppercase px-4 py-2 bg-azure-500 text-white font-semibold">Add to IG</button>
                 </div>
             </form>
         </div>
@@ -493,29 +517,33 @@
 
                 <!-- YouTube Sync -->
                 <div class="border-t silver-border pt-3">
-                    <p class="font-mono text-xs uppercase text-silver-200 mb-2">YouTube Channel Auto-Sync &amp; Details</p>
+                    <p class="font-mono text-xs uppercase text-azure-400 mb-2">YouTube Channel Auto-Sync, Avatar &amp; Details</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
                         <input type="text" id="prof-yt-channel-id" placeholder="YouTube Channel ID (starts with UC...)" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
-                        <button type="button" onclick="autoFillFromChannelId()" class="font-mono text-xs uppercase px-3 py-2 bg-silver-200 text-obsidian font-semibold hover:bg-white">
+                        <button type="button" onclick="autoFillFromChannelId()" class="font-mono text-xs uppercase px-3 py-2 bg-azure-500 text-white font-semibold hover:bg-azure-400">
                             Fetch Channel &amp; Videos Now
                         </button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <input type="text" id="prof-yt-name" placeholder="Channel Name" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                         <input type="text" id="prof-yt-handle" placeholder="@handle" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
-                        <input type="text" id="prof-yt-subs" placeholder="48.2K Subscribers" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
+                        <input type="text" id="prof-yt-subs" placeholder="Subscribers" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                     </div>
-                    <input type="url" id="prof-yt-url" placeholder="https://youtube.com/@..." class="w-full mt-2 bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                        <input type="url" id="prof-yt-url" placeholder="https://youtube.com/@..." class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
+                        <input type="url" id="prof-yt-avatar" placeholder="YouTube Profile Picture URL (optional)" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
+                    </div>
                     <input type="text" id="prof-yt-bio" placeholder="YouTube channel bio..." class="w-full mt-2 bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                 </div>
 
-                <!-- Instagram Details -->
+                <!-- Instagram Live Behold Feed & Details -->
                 <div class="border-t silver-border pt-3">
-                    <p class="font-mono text-xs uppercase text-silver-200 mb-2">Instagram Page Details</p>
+                    <p class="font-mono text-xs uppercase text-azure-400 mb-2">Instagram Live Behold Feed &amp; Profile</p>
+                    <input type="url" id="prof-ig-behold" placeholder="Behold JSON Feed URL (https://feeds.behold.so/...)" class="w-full mb-2 bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <input type="text" id="prof-ig-handle" placeholder="@instagram" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
-                        <input type="text" id="prof-ig-followers" placeholder="Followers (e.g. 19.4K)" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
-                        <input type="text" id="prof-ig-following" placeholder="Following (e.g. 312)" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
+                        <input type="text" id="prof-ig-followers" placeholder="Followers" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
+                        <input type="text" id="prof-ig-following" placeholder="Following" class="bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                     </div>
                     <input type="url" id="prof-ig-url" placeholder="https://instagram.com/..." class="w-full mt-2 bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                     <input type="text" id="prof-ig-bio" placeholder="Instagram bio..." class="w-full mt-2 bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
@@ -523,13 +551,13 @@
 
                 <!-- Curator PIN -->
                 <div class="border-t silver-border pt-3">
-                    <p class="font-mono text-xs uppercase text-silver-200 mb-2">Curator Security PIN</p>
+                    <p class="font-mono text-xs uppercase text-azure-400 mb-2">Curator Security PIN</p>
                     <input type="password" id="prof-curator-pin" maxlength="8" placeholder="Set your secret PIN (default: 1234)" class="w-full sm:w-64 bg-obsidian border silver-border px-3 py-2 text-sm text-silver-100 rounded-none">
                 </div>
 
                 <div class="flex justify-end gap-3 pt-4 border-t silver-border">
                     <button type="button" onclick="closeProfileModal()" class="font-mono text-xs uppercase px-4 py-2 border silver-border text-silver-300">Cancel</button>
-                    <button type="submit" class="font-mono text-xs uppercase px-5 py-2 bg-silver-200 text-obsidian font-semibold hover:bg-white">Save Changes</button>
+                    <button type="submit" class="font-mono text-xs uppercase px-5 py-2 bg-azure-500 text-white font-semibold hover:bg-azure-400">Save Changes</button>
                 </div>
             </form>
         </div>
@@ -538,13 +566,13 @@
     <!-- Curator PIN Unlock Modal -->
     <div id="pin-modal" class="fixed inset-0 z-50 hidden bg-obsidian/90 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-sm bg-carbon border silver-border p-6">
-            <p class="font-mono text-xs uppercase tracking-widest text-silver-400 mb-2">CURATOR ACCESS</p>
-            <p class="text-silver-200 text-sm mb-4">Enter your Curator PIN to unlock upload, edit, and delete tools. <span class="text-silver-500 font-mono text-xs">(Default PIN: 1234)</span></p>
+            <p class="font-mono text-xs uppercase tracking-widest text-azure-400 mb-2">CURATOR ACCESS</p>
+            <p class="text-silver-200 text-sm mb-4">Enter your Curator PIN to unlock upload, edit, and delete tools. <span class="text-silver-400 font-mono text-xs">(Default PIN: 1234)</span></p>
             <form id="pin-form" class="space-y-4">
-                <input type="password" id="pin-input" inputmode="numeric" placeholder="••••" required class="w-full bg-obsidian border silver-border px-4 py-3 text-center font-mono text-lg tracking-[0.5em] text-silver-100 rounded-none focus:outline-none focus:border-silver-200">
+                <input type="password" id="pin-input" inputmode="numeric" placeholder="••••" required class="w-full bg-obsidian border silver-border px-4 py-3 text-center font-mono text-lg tracking-[0.5em] text-silver-100 rounded-none focus:outline-none focus:border-azure-400">
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closePinModal()" class="font-mono text-xs uppercase px-4 py-2 border silver-border text-silver-300">Cancel</button>
-                    <button type="submit" class="font-mono text-xs uppercase px-5 py-2 bg-silver-200 text-obsidian font-semibold hover:bg-white">Unlock</button>
+                    <button type="submit" class="font-mono text-xs uppercase px-5 py-2 bg-azure-500 text-white font-semibold hover:bg-azure-400">Unlock</button>
                 </div>
             </form>
         </div>
@@ -575,34 +603,38 @@
         const DEFAULT_PROFILE = {
             brand: 'PREET // ARCHIVE',
             headline: 'Frames, Motion & Unfiltered Essays.',
-            subtext: 'Curated visual & written exhibition by Preet — monochrome photography, motion cinema, color-graded edits, writings, and live YouTube & Instagram showcases.',
+            subtext: 'Curated visual & written exhibition by Preet — photography, motion cinema, color-graded edits, writings, and live YouTube & Instagram showcases.',
             ytChannelId: '',
             ytName: 'Preet Saw',
             ytHandle: '@preetsaw07',
             ytSubs: 'Creator Channel',
+            ytAvatar: '',
             ytBio: 'Short films, visual essays, color grading breakdowns, and 35mm street documentaries.',
             ytUrl: 'https://www.youtube.com/@preetsaw07',
             igName: 'Preet Saw',
             igHandle: '@preetsaw_07',
             igFollowers: '19.4K',
             igFollowing: '312',
-            igBio: 'Monochrome journals, 9:16 visual reels, and behind-the-scenes contact sheets.',
+            igAvatar: '',
+            igBio: 'Visual journals, 9:16 motion reels, and behind-the-scenes contact sheets.',
             igUrl: 'https://www.instagram.com/preetsaw_07/',
+            igBeholdUrl: 'https://feeds.behold.so/izXHUF0JilVmXAs2svxx',
             curatorPin: '1234'
         };
 
-        let profileState = JSON.parse(localStorage.getItem('archive_profile_v2')) || { ...DEFAULT_PROFILE };
+        let profileState = JSON.parse(localStorage.getItem('archive_profile_v3')) || { ...DEFAULT_PROFILE };
+        if (!profileState.igBeholdUrl) profileState.igBeholdUrl = DEFAULT_PROFILE.igBeholdUrl;
         let isCuratorUnlocked = sessionStorage.getItem('archive_unlocked') === 'true';
 
         const DEFAULT_ARCHIVE_ITEMS = [
             {
                 id: 'item-p1',
                 category: 'photography',
-                title: 'SILENT MONOLITH I',
-                medium: '35MM ILFORD HP5',
+                title: 'COBALT HORIZON I',
+                medium: '35MM KODAK VISION3',
                 year: '2025',
                 mediaUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80',
-                description: 'Brutalist concrete light study captured at dawn in high-contrast monochrome.'
+                description: 'Architectural concrete light study captured at blue hour.'
             },
             {
                 id: 'item-p2',
@@ -611,7 +643,7 @@
                 medium: 'MEDIUM FORMAT DIGITAL',
                 year: '2025',
                 mediaUrl: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80',
-                description: 'Rain reflections and sodium-vapor shadows along empty metropolitan platforms.'
+                description: 'Rain reflections and midnight city lights along empty platforms.'
             },
             {
                 id: 'item-v1',
@@ -620,16 +652,16 @@
                 medium: '4K ANAMORPHIC // 24FPS',
                 year: '2025',
                 mediaUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-                description: 'Atmospheric motion study exploring stillness, wind, and silver-halide contrast.'
+                description: 'Atmospheric motion study exploring stillness, wind, and cinematic contrast.'
             },
             {
                 id: 'item-e1',
                 category: 'edits',
-                title: 'SILVER HALIDE LUT BREAKDOWN',
+                title: 'MIDNIGHT FILM LUT BREAKDOWN',
                 medium: 'DAVINCI RESOLVE // COLOR',
                 year: '2025',
                 mediaUrl: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1000&q=80',
-                description: 'Custom film-emulation node tree balancing deep obsidian blacks with rolled metallic highlights.'
+                description: 'Custom film-emulation node tree balancing deep sapphire shadows with crisp highlights.'
             },
             {
                 id: 'item-w1',
@@ -637,35 +669,35 @@
                 title: 'ON NEGATIVE SPACE & STILLNESS',
                 medium: 'ESSAY // 4 MIN READ',
                 year: '2025',
-                content: 'Why modern visual culture fears silence—and how stripping away color forces the eye to confront form, geometry, and emotional weight.\n\nWhen you remove chroma, every shadow becomes an architectural decision. What remains is light carving meaning out of darkness.'
+                content: 'Why modern visual culture fears silence—and how intentional framing forces the eye to confront form, geometry, and emotional weight.\n\nEvery shadow is an architectural decision. What remains is light carving meaning out of the night.'
             },
             {
                 id: 'item-l1',
                 category: 'links',
-                title: 'MONOCHROME FILM LUT PACK V2',
+                title: 'MIDNIGHT CINEMA LUT PACK V2',
                 medium: 'DIGITAL RELEASE',
                 year: '2025',
-                externalUrl: 'https://youtube.com',
-                description: '12 custom silver-toned 3D LUTs engineered for Sony S-Log3, Fuji F-Log2, and Rec.709.'
+                externalUrl: 'https://www.youtube.com/@preetsaw07',
+                description: '12 custom film-emulation 3D LUTs engineered for Sony S-Log3, Fuji F-Log2, and Rec.709.'
             }
         ];
 
         const DEFAULT_YT_VIDEOS = [
             {
                 id: 'yt-1',
-                title: 'Shooting Street Cinema in Monochrome | 35mm Visual Essay',
+                title: 'Shooting Street Cinema at Blue Hour | 35mm Visual Essay',
                 url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
                 thumb: 'https://img.youtube.com/vi/aqz-KE-bpKQ/hqdefault.jpg',
                 duration: '12:48',
-                meta: '18K views · 2 weeks ago'
+                meta: 'Preet Saw · YouTube'
             },
             {
                 id: 'yt-2',
-                title: 'My Black & Silver Color Grading Workflow in DaVinci Resolve',
+                title: 'My Cinematic Color Grading Workflow in DaVinci Resolve',
                 url: 'https://www.youtube.com/watch?v=LXb3EKWsInQ',
                 thumb: 'https://img.youtube.com/vi/LXb3EKWsInQ/hqdefault.jpg',
                 duration: '09:15',
-                meta: '9.4K views · 1 month ago'
+                meta: 'Preet Saw · YouTube'
             }
         ];
 
@@ -680,7 +712,7 @@
                 id: 'ig-1',
                 kind: 'post',
                 mediaUrl: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
-                caption: 'Late night studio study in silver & shadow.',
+                caption: 'Late night studio study in cobalt & shadow.',
                 linkUrl: 'https://www.instagram.com/preetsaw_07/'
             },
             {
@@ -688,13 +720,6 @@
                 kind: 'reel',
                 mediaUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
                 caption: '9:16 Anamorphic rain reel // Midnight frame.',
-                linkUrl: 'https://www.instagram.com/preetsaw_07/'
-            },
-            {
-                id: 'ig-3',
-                kind: 'post',
-                mediaUrl: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80',
-                caption: 'Contact sheet #014 — architectural lines.',
                 linkUrl: 'https://www.instagram.com/preetsaw_07/'
             }
         ];
@@ -706,7 +731,7 @@
 
         function saveStateToDevice() {
             try {
-                localStorage.setItem('archive_profile_v2', JSON.stringify(profileState));
+                localStorage.setItem('archive_profile_v3', JSON.stringify(profileState));
                 localStorage.setItem('archive_items_v1', JSON.stringify(archiveItems));
                 localStorage.setItem('archive_yt_v1', JSON.stringify(youtubeVideos));
                 localStorage.setItem('archive_ig_hl_v1', JSON.stringify(igHighlights));
@@ -744,12 +769,12 @@
             const reelsBtn = document.getElementById('ig-tab-reels');
             if (allBtn) {
                 allBtn.className = tab === 'all'
-                    ? 'font-mono text-xs uppercase tracking-wider px-4 py-2 bg-silver-200 text-obsidian font-semibold'
+                    ? 'font-mono text-xs uppercase tracking-wider px-4 py-2 bg-azure-500 text-white font-semibold'
                     : 'font-mono text-xs uppercase tracking-wider px-4 py-2 border silver-border text-silver-300 hover:text-white';
             }
             if (reelsBtn) {
                 reelsBtn.className = tab === 'reels'
-                    ? 'font-mono text-xs uppercase tracking-wider px-4 py-2 bg-silver-200 text-obsidian font-semibold'
+                    ? 'font-mono text-xs uppercase tracking-wider px-4 py-2 bg-azure-500 text-white font-semibold'
                     : 'font-mono text-xs uppercase tracking-wider px-4 py-2 border silver-border text-silver-300 hover:text-white';
             }
             renderInstagramSection();
@@ -769,11 +794,22 @@
             setText('yt-channel-bio', profileState.ytBio);
             setHref('yt-visit-btn', profileState.ytUrl);
 
+            const ytAvatarEl = document.getElementById('yt-profile-avatar');
+            if (ytAvatarEl) {
+                ytAvatarEl.src = profileState.ytAvatar || `https://unavatar.io/youtube/${(profileState.ytHandle || 'preetsaw07').replace('@', '')}`;
+            }
+
             const igEl = document.getElementById('ig-profile-handle');
             if (igEl) {
                 const igDisplayName = profileState.igName || 'Preet Saw';
                 igEl.innerHTML = `${igDisplayName} <span class="font-mono text-sm font-normal text-silver-400">(${profileState.igHandle || '@preetsaw_07'})</span>`;
             }
+
+            const igAvatarEl = document.getElementById('ig-profile-avatar');
+            if (igAvatarEl) {
+                igAvatarEl.src = profileState.igAvatar || `https://unavatar.io/instagram/${(profileState.igHandle || 'preetsaw_07').replace('@', '')}`;
+            }
+
             setText('ig-followers-count', profileState.igFollowers);
             setText('ig-following-count', profileState.igFollowing);
             setText('ig-posts-count', String(igItems.length));
@@ -795,21 +831,21 @@
                 container.innerHTML = items.map(item => {
                     const editControls = (isCuratorUnlocked && curatorMode) ? `
                         <div class="flex items-center gap-2 mt-3 pt-3 border-t silver-border">
-                            <button onclick="event.stopPropagation(); openEditorModal('${item.id}')" class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border silver-border text-silver-200 hover:bg-silver-200 hover:text-obsidian">Edit</button>
+                            <button onclick="event.stopPropagation(); openEditorModal('${item.id}')" class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border silver-border text-silver-200 hover:bg-azure-500 hover:text-white">Edit</button>
                             <button onclick="event.stopPropagation(); requestDelete('archive', '${item.id}')" class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-red-900/70 text-red-400 hover:bg-red-950">Delete</button>
                         </div>
                     ` : '';
 
                     if (cat === 'writings') {
                         return `
-                            <article onclick="openViewerModal('${item.id}')" class="snap-start shrink-0 w-[300px] sm:w-[380px] bg-carbon border silver-border hover:border-silver-200 p-6 flex flex-col justify-between cursor-pointer transition-colors">
+                            <article onclick="openViewerModal('${item.id}')" class="snap-start shrink-0 w-[300px] sm:w-[380px] bg-carbon border silver-border hover:border-azure-400 p-6 flex flex-col justify-between cursor-pointer transition-colors">
                                 <div>
-                                    <span class="font-mono text-[10px] uppercase tracking-widest text-silver-400">${item.medium || 'ESSAY'} · ${item.year || ''}</span>
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-azure-400">${item.medium || 'ESSAY'} · ${item.year || ''}</span>
                                     <h3 class="font-serif text-2xl font-semibold text-silver-100 mt-2 mb-3 leading-snug">${item.title}</h3>
-                                    <p class="text-silver-400 text-sm line-clamp-4 leading-relaxed">${item.content || ''}</p>
+                                    <p class="text-silver-300 text-sm line-clamp-4 leading-relaxed">${item.content || ''}</p>
                                 </div>
                                 <div class="mt-6">
-                                    <span class="font-mono text-[11px] uppercase tracking-wider text-silver-200">Read Piece →</span>
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-azure-400">Read Piece →</span>
                                     ${editControls}
                                 </div>
                             </article>
@@ -818,14 +854,14 @@
 
                     if (cat === 'links') {
                         return `
-                            <div class="snap-start shrink-0 w-[290px] sm:w-[340px] bg-carbon border silver-border hover:border-silver-200 p-6 flex flex-col justify-between transition-colors">
+                            <div class="snap-start shrink-0 w-[290px] sm:w-[340px] bg-carbon border silver-border hover:border-azure-400 p-6 flex flex-col justify-between transition-colors">
                                 <div>
-                                    <span class="font-mono text-[10px] uppercase tracking-widest text-silver-400">${item.medium || 'LINK'} · ${item.year || ''}</span>
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-azure-400">${item.medium || 'LINK'} · ${item.year || ''}</span>
                                     <h3 class="font-serif text-xl font-semibold text-silver-100 mt-2 mb-2">${item.title}</h3>
-                                    <p class="text-silver-400 text-sm leading-relaxed">${item.description || ''}</p>
+                                    <p class="text-silver-300 text-sm leading-relaxed">${item.description || ''}</p>
                                 </div>
                                 <div class="mt-5">
-                                    <a href="${item.externalUrl || item.mediaUrl || '#'}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 border silver-border bg-obsidian text-silver-200 hover:bg-silver-200 hover:text-obsidian transition-colors">Open Release ↗</a>
+                                    <a href="${item.externalUrl || item.mediaUrl || '#'}" target="_blank" rel="noopener noreferrer" class="inline-block font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 border border-azure-400/50 bg-graphite text-silver-100 hover:bg-azure-500 hover:text-white transition-colors">Open Release ↗</a>
                                     ${editControls}
                                 </div>
                             </div>
@@ -835,19 +871,19 @@
                     const ytId = getYouTubeId(item.mediaUrl);
                     const thumbSrc = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : item.mediaUrl;
                     return `
-                        <article onclick="openViewerModal('${item.id}')" class="snap-start shrink-0 w-[290px] sm:w-[370px] bg-carbon border silver-border hover:border-silver-200 group cursor-pointer transition-colors flex flex-col justify-between">
+                        <article onclick="openViewerModal('${item.id}')" class="snap-start shrink-0 w-[290px] sm:w-[370px] bg-carbon border silver-border hover:border-azure-400 group cursor-pointer transition-colors flex flex-col justify-between">
                             <div>
                                 <div class="relative aspect-[4/3] bg-obsidian overflow-hidden border-b silver-border">
-                                    <img src="${thumbSrc}" alt="${item.title}" onerror="this.src='https://placehold.co/800x600/111113/a1a1aa?text=ARCHIVE+FRAME'" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-500">
-                                    ${ytId || cat === 'videography' ? '<span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] uppercase px-2 py-1 bg-obsidian/90 border silver-border text-silver-100">▶ PLAY</span>' : ''}
+                                    <img src="${thumbSrc}" alt="${item.title}" onerror="this.src='https://placehold.co/800x600/0a1222/93c5fd?text=ARCHIVE+FRAME'" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                                    ${ytId || cat === 'videography' ? '<span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] uppercase px-2 py-1 bg-obsidian/90 border border-azure-400/50 text-silver-100">▶ PLAY</span>' : ''}
                                 </div>
                                 <div class="p-4">
-                                    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-silver-400">
+                                    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-azure-400">
                                         <span>${item.medium || cat}</span>
                                         <span>${item.year || ''}</span>
                                     </div>
                                     <h3 class="font-serif text-xl font-semibold text-silver-100 mt-1.5">${item.title}</h3>
-                                    <p class="text-silver-400 text-xs mt-1.5 line-clamp-2">${item.description || ''}</p>
+                                    <p class="text-silver-300 text-xs mt-1.5 line-clamp-2">${item.description || ''}</p>
                                 </div>
                             </div>
                             <div class="px-4 pb-4">${editControls}</div>
@@ -870,9 +906,9 @@
                     : '';
                 const safeTitle = (vid.title || '').replace(/'/g, "\\'");
                 return `
-                    <div onclick="openExternalVideoModal('${vid.url}', '${safeTitle}')" class="snap-start shrink-0 w-[280px] sm:w-[340px] bg-obsidian border silver-border hover:border-silver-200 cursor-pointer group transition-colors">
+                    <div onclick="openExternalVideoModal('${vid.url}', '${safeTitle}')" class="snap-start shrink-0 w-[280px] sm:w-[340px] bg-obsidian border silver-border hover:border-azure-400 cursor-pointer group transition-colors">
                         <div class="relative aspect-video bg-carbon overflow-hidden border-b silver-border">
-                            <img src="${vid.thumb || 'https://placehold.co/640x360/111113/a1a1aa?text=YOUTUBE+VIDEO'}" alt="${vid.title}" onerror="this.src='https://placehold.co/640x360/111113/a1a1aa?text=YOUTUBE+VIDEO'" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                            <img src="${vid.thumb || 'https://placehold.co/640x360/0a1222/93c5fd?text=YOUTUBE+VIDEO'}" alt="${vid.title}" onerror="this.src='https://placehold.co/640x360/0a1222/93c5fd?text=YOUTUBE+VIDEO'" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
                             ${vid.duration ? `<span class="absolute bottom-2 right-2 font-mono text-[10px] px-1.5 py-0.5 bg-obsidian/90 border silver-border text-silver-100">${vid.duration}</span>` : ''}
                         </div>
                         <div class="p-4">
@@ -895,10 +931,10 @@
                         : '';
                     return `
                         <div class="shrink-0 flex flex-col items-center text-center w-20">
-                            <div class="w-16 h-16 p-0.5 border silver-border bg-obsidian overflow-hidden">
-                                <img src="${hl.thumb}" alt="${hl.label}" onerror="this.src='https://placehold.co/150x150/111113/a1a1aa?text=IG'" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all">
+                            <div class="w-16 h-16 p-0.5 border border-azure-400/50 bg-obsidian overflow-hidden">
+                                <img src="${hl.thumb}" alt="${hl.label}" onerror="this.src='https://placehold.co/150x150/0a1222/93c5fd?text=IG'" class="w-full h-full object-cover hover:scale-105 transition-transform">
                             </div>
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-silver-300 mt-2 truncate w-full">${hl.label}</span>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-silver-200 mt-2 truncate w-full">${hl.label}</span>
                             ${delHl}
                         </div>
                     `;
@@ -918,18 +954,71 @@
                         ? `<button onclick="event.preventDefault(); event.stopPropagation(); requestDelete('ig', '${item.id}')" class="mt-2 font-mono text-[10px] uppercase px-2 py-0.5 border border-red-900/70 text-red-400 hover:bg-red-950">Delete</button>`
                         : '';
                     return `
-                        <a href="${item.linkUrl || profileState.igUrl}" target="_blank" rel="noopener noreferrer" class="group block bg-obsidian border silver-border hover:border-silver-200 overflow-hidden transition-colors">
+                        <a href="${item.linkUrl || profileState.igUrl}" target="_blank" rel="noopener noreferrer" class="group block bg-obsidian border silver-border hover:border-azure-400 overflow-hidden transition-colors">
                             <div class="relative ${isReel ? 'aspect-[9/16]' : 'aspect-square'} bg-carbon overflow-hidden border-b silver-border">
-                                <img src="${item.mediaUrl}" alt="${item.caption}" onerror="this.src='https://placehold.co/600x600/111113/a1a1aa?text=INSTAGRAM'" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
-                                <span class="absolute top-2 right-2 font-mono text-[9px] uppercase px-1.5 py-0.5 bg-obsidian/90 border silver-border text-silver-200">${isReel ? 'REEL' : 'POST'}</span>
+                                <img src="${item.mediaUrl}" alt="${item.caption}" onerror="this.src='https://placehold.co/600x600/0a1222/93c5fd?text=INSTAGRAM'" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                                <span class="absolute top-2 right-2 font-mono text-[9px] uppercase px-1.5 py-0.5 bg-obsidian/90 border border-azure-400/50 text-silver-100">${isReel ? 'REEL' : 'POST'}</span>
                             </div>
                             <div class="p-3">
-                                <p class="text-xs text-silver-300 line-clamp-2">${item.caption || ''}</p>
+                                <p class="text-xs text-silver-200 line-clamp-2">${item.caption || ''}</p>
                                 ${delBtn}
                             </div>
                         </a>
                     `;
                 }).join('');
+            }
+        }
+
+        // Live Behold Instagram Feed Auto-Fetcher
+        async function syncBeholdInstagram(notify = false) {
+            const feedUrl = (profileState.igBeholdUrl || '').trim();
+            if (!feedUrl) {
+                if (notify) showToast('Add your Behold JSON URL in Channels & Name');
+                return;
+            }
+            try {
+                const res = await fetch(feedUrl);
+                if (!res.ok) throw new Error('Feed fetch failed');
+                const data = await res.json();
+
+                // Support both Behold v2 object ({ username, biography, profilePictureUrl, posts: [...] }) and raw array
+                const postsList = Array.isArray(data) ? data : (data.posts || []);
+
+                if (!Array.isArray(data)) {
+                    if (data.username) {
+                        profileState.igHandle = data.username.startsWith('@') ? data.username : '@' + data.username;
+                        profileState.igUrl = `https://www.instagram.com/${data.username.replace('@', '')}/`;
+                    }
+                    if (data.name) profileState.igName = data.name;
+                    if (data.biography) profileState.igBio = data.biography;
+                    if (data.profilePictureUrl) profileState.igAvatar = data.profilePictureUrl;
+                    if (data.followersCount !== undefined) profileState.igFollowers = String(data.followersCount);
+                    if (data.followsCount !== undefined) profileState.igFollowing = String(data.followsCount);
+                }
+
+                if (postsList.length > 0) {
+                    igItems = postsList.map((post, idx) => {
+                        const isReel = post.mediaType === 'VIDEO' || post.isReel === true || (post.permalink && post.permalink.includes('/reel/'));
+                        const imgSrc = (post.sizes && post.sizes.medium && post.sizes.medium.mediaUrl)
+                            || post.thumbnailUrl
+                            || post.mediaUrl
+                            || '';
+                        return {
+                            id: 'behold-' + (post.id || idx),
+                            kind: isReel ? 'reel' : 'post',
+                            mediaUrl: imgSrc,
+                            caption: post.prunedCaption || post.caption || 'Instagram Post',
+                            linkUrl: post.permalink || profileState.igUrl
+                        };
+                    });
+                }
+
+                saveStateToDevice();
+                renderProfile();
+                renderInstagramSection();
+                if (notify) showToast('Synced live Instagram profile & posts');
+            } catch (err) {
+                if (notify) showToast('Could not reach Behold feed right now');
             }
         }
 
@@ -985,7 +1074,9 @@
             setVal('prof-yt-handle', profileState.ytHandle);
             setVal('prof-yt-subs', profileState.ytSubs);
             setVal('prof-yt-url', profileState.ytUrl);
+            setVal('prof-yt-avatar', profileState.ytAvatar);
             setVal('prof-yt-bio', profileState.ytBio);
+            setVal('prof-ig-behold', profileState.igBeholdUrl);
             setVal('prof-ig-handle', profileState.igHandle);
             setVal('prof-ig-followers', profileState.igFollowers);
             setVal('prof-ig-following', profileState.igFollowing);
@@ -1015,6 +1106,9 @@
                     if (data.feed && data.feed.title) {
                         profileState.ytName = data.feed.title;
                         profileState.ytUrl = `https://www.youtube.com/channel/${profileState.ytChannelId}`;
+                    }
+                    if (data.feed && data.feed.image) {
+                        profileState.ytAvatar = data.feed.image;
                     }
                     youtubeVideos = data.items.slice(0, 10).map((item, idx) => {
                         const vidId = getYouTubeId(item.link) || (item.guid ? item.guid.split(':').pop() : '');
@@ -1078,7 +1172,7 @@
             const ytId = getYouTubeId(item.mediaUrl);
             if (item.category === 'writings') {
                 body.innerHTML = `
-                    <span class="font-mono text-xs uppercase tracking-widest text-silver-400">${item.medium || 'ESSAY'} · ${item.year || ''}</span>
+                    <span class="font-mono text-xs uppercase tracking-widest text-azure-400">${item.medium || 'ESSAY'} · ${item.year || ''}</span>
                     <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-silver-100 mt-2 mb-6">${item.title}</h2>
                     <div class="text-silver-200 text-base leading-relaxed whitespace-pre-line font-serif">${item.content || ''}</div>
                 `;
@@ -1088,13 +1182,13 @@
                         <iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
                     </div>
                     <h2 class="font-serif text-2xl font-semibold text-silver-100">${item.title}</h2>
-                    <p class="text-silver-400 text-sm mt-2">${item.description || ''}</p>
+                    <p class="text-silver-300 text-sm mt-2">${item.description || ''}</p>
                 `;
             } else {
                 body.innerHTML = `
                     <img src="${item.mediaUrl}" alt="${item.title}" class="w-full max-h-[70vh] object-contain bg-obsidian border silver-border mb-4">
                     <h2 class="font-serif text-2xl font-semibold text-silver-100">${item.title}</h2>
-                    <p class="font-mono text-xs text-silver-400 mt-1">${item.medium || ''} · ${item.year || ''}</p>
+                    <p class="font-mono text-xs text-azure-400 mt-1">${item.medium || ''} · ${item.year || ''}</p>
                     <p class="text-silver-300 text-sm mt-3">${item.description || ''}</p>
                 `;
             }
@@ -1121,7 +1215,7 @@
             const ytId = getYouTubeId(url);
             body.innerHTML = ytId
                 ? `<div class="aspect-video w-full bg-obsidian border silver-border mb-4"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div><h2 class="font-serif text-2xl text-silver-100">${title}</h2>`
-                : `<p class="text-silver-200 mb-4">${title}</p><a href="${url}" target="_blank" class="font-mono text-xs uppercase px-4 py-2 bg-silver-200 text-obsidian">Open Video ↗</a>`;
+                : `<p class="text-silver-200 mb-4">${title}</p><a href="${url}" target="_blank" class="font-mono text-xs uppercase px-4 py-2 bg-azure-500 text-white">Open Video ↗</a>`;
             const editBtn = document.getElementById('viewer-edit-btn');
             if (editBtn) editBtn.classList.add('hidden');
             modal.classList.remove('hidden');
@@ -1250,7 +1344,7 @@
         }
         bindEvent('ig-form', 'submit', (e) => {
             e.preventDefault();
-            const kind = document.getElementById('ig-item-kind')?.value || 'post';
+            const kind = document.getElementById('ig-item-kind')?.value || 'highlight';
             const mediaUrl = (document.getElementById('ig-item-url')?.value || '').trim();
             const caption = (document.getElementById('ig-item-caption')?.value || '').trim();
             if (kind === 'highlight') {
@@ -1327,7 +1421,10 @@
             profileState.ytHandle = getVal('prof-yt-handle', profileState.ytHandle);
             profileState.ytSubs = getVal('prof-yt-subs', profileState.ytSubs);
             profileState.ytUrl = getVal('prof-yt-url', profileState.ytUrl);
+            profileState.ytAvatar = (document.getElementById('prof-yt-avatar')?.value || '').trim();
             profileState.ytBio = getVal('prof-yt-bio', profileState.ytBio);
+
+            profileState.igBeholdUrl = (document.getElementById('prof-ig-behold')?.value || '').trim();
             profileState.igHandle = getVal('prof-ig-handle', profileState.igHandle);
             profileState.igFollowers = getVal('prof-ig-followers', profileState.igFollowers);
             profileState.igFollowing = getVal('prof-ig-following', profileState.igFollowing);
@@ -1341,12 +1438,14 @@
             closeProfileModal();
             showToast('Profile & channel details saved');
             if (profileState.ytChannelId) syncYouTubeFeed(false);
+            if (profileState.igBeholdUrl) syncBeholdInstagram(false);
         });
 
         window.addEventListener('DOMContentLoaded', () => {
             applyCuratorVisibility();
             renderAll();
             if (profileState.ytChannelId) syncYouTubeFeed(false);
+            if (profileState.igBeholdUrl) syncBeholdInstagram(false);
         });
     </script>
 </body>
